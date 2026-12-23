@@ -2,11 +2,6 @@
   "framework": null,
   "outputDirectory": "site",
   "buildCommand": "npm run build",
-  "functions": {
-    "api/studio.mjs": {
-      "maxDuration": 60
-    }
-  },
   "rewrites": [
     {
       "source": "/api/:route",

@@ -2,10 +2,12 @@
 
 Keep this guide with the source. The same project serves the home page, shop, admin dashboard and backend. No subdomain is required for the shop. The archive contains no local customer records, payment credentials or dashboard passwords.
 
-## 1. Prepare the business accounts
+## 1. Check the project and account
 
-- Use company-controlled accounts and billing details. Enable multifactor authentication on the provider accounts. Give the developer their own access.
-- In [Vercel](https://vercel.com/dashboard) create or select the company team. For a commercial store use [Pro](https://vercel.com/docs/plans/pro-plan) or another eligible commercial plan. Check the current fee, add the payment method in team Billing and set a spend alert. Hosting, domain registration, email, database charges and payment processing are separate. Vercel does not receive the shop's customer payments.
+- For local development use the [local review instructions](README.md). The project can build and run its tests without a Vercel account, credit card, database subscription or gateway keys.
+- The Vercel configuration uses one Node.js function and standard static files, headers and rewrites. It relies on the default [Fluid compute duration](https://vercel.com/docs/functions/configuring-functions/duration). Leave Fluid compute enabled for slow payment and email calls. There are no scheduled functions, custom regions, reserved build machines or paid add-ons configured in this project.
+- Check [Vercel's terms](https://vercel.com/legal/terms) before publishing. Hobby is limited to personal or non-commercial use. The D'Posh business site needs an account or host that permits its commercial use. Disabling payments does not change the purpose of a company site. Use an existing eligible account where available. Confirm any charge with the account owner before proceeding.
+- For a build prompt asking for an upgrade, check the exact error in Deployments, the selected team, the project's root directory, the account's usage limits and the [Git repository restrictions](https://vercel.com/docs/git). Keep the company repository private. Never upload .env or local data. The application variables for Paystack and Stripe control customer checkout only.
 - The company must control the DNS for dposhevents.com. Record existing DNS entries before changing anything. Keep existing email and verification records.
 - Keep the local preview until the owner signs off. The first Vercel deployment can be public, even if you omit the production flag. A separate test project is the safest way to test with sandbox credentials and no real customer data.
 
