@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="https://dposhevents.com/img/real-recep-long.webp">
+<link rel="icon" href="{{base}}img/favicon.svg">
+<link rel="preload" href="{{base}}fonts/cormorant-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}{{theme}}.css">
+<link rel="stylesheet" href="{{base}}common.css">
+<script type="application/json" id="catalogue">{{catalogue}}</script>
+<script src="{{base}}motion.js" defer></script>
+<script src="{{base}}common.js" defer></script>
+</head>
+<body class="{{theme}}">
+<a href="#top" class="skip">Skip to content</a>
+<header class="mast">
+  <a class="mark" href="{{home}}"><img src="img/logo-h{{rev}}.svg" alt="D’Posh Events home"></a>
+  <nav id="menu" aria-label="Main">
+    <a href="{{home}}" {{here}}>Events</a>
+    <a href="{{events}}#world">Our work</a>
+    <a href="{{events}}#services">Services</a>
+    <a href="{{storelink}}" {{there}}>Shop</a>
+    <a href="{{shop}}#consult">Consultations</a>
+    <a href="{{shop}}#kitchen">SoulPot</a>
+    <a class="extra" href="{{events}}#moodboards">Moodboards</a>
+    <a class="extra" href="{{events}}#cities">Cities</a>
+    <a class="extra" href="{{shop}}#circle">Community</a>
+    <a class="extra" href="{{shop}}#intimate">Intimate Sessions</a>
+    <a class="extra" href="#faq">FAQs</a>
+    {{mobileCurrency}}
+  </nav>
+  <div class="actions">
+    {{currency}}
+    <a class="plan-link" href="{{events}}#plan">Plan an event <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+    <button class="bag" aria-label="Open basket" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h15l1 14h-17zM8 10V6a4 4 0 0 1 8 0v4"/></svg><b id="cc" hidden></b></button>
+    <button id="mobile" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+{{content}}
+</main>
+<footer><div class="wrap">
+ <div class="footgrid">
+  <div><a class="mark" href="{{home}}"><img src="img/logo-h{{rev}}.svg" alt="D’Posh Events"></a><p>Lekki, Lagos · Dubai<br>Washington DC, Maryland &amp; Virginia</p></div>
+  <div><h3>Events</h3><a href="{{events}}#featured">Featured events</a><a href="{{events}}#services">Services</a><a href="{{events}}#moodboards">Moodboards</a><a href="{{events}}#cities">Cities</a><a href="{{events}}#about">About us</a></div>
+  <div><h3>Shop</h3><a href="{{shop}}#season">This season</a><a href="{{shop}}#consult">Consultations</a><a href="{{shop}}#kitchen">SoulPot</a><a href="{{shop}}#circle">Table Circle</a><a href="{{shop}}#intimate">Intimate Sessions</a></div>
+  <div><h3>Talk to us</h3><a href="https://wa.me/2349026664191">+234 902 666 4191</a><a href="mailto:eventsbydposh@gmail.com">eventsbydposh@gmail.com</a><a href="https://www.instagram.com/dposhevents">Instagram ↗</a><a href="https://www.facebook.com/share/1ASpQKtZND/">Facebook ↗</a><a href="#faq">FAQs</a></div>
+ </div>
+ <div class="giant">D’Posh<sup>®</sup></div>
+ <div class="legal"><a href="/admin/">Studio login ↗</a><a href="/privacy.html">Privacy</a><span>© 2026 D’Posh Events · Site by Baselinks</span><span>Baselinks IP until paid in full; no copying or use.</span></div>
+</div></footer>
+<dialog id="basket" aria-labelledby="basketTitle">
+ <div class="dh"><h2 id="basketTitle">Your basket</h2><button class="x" data-close aria-label="Close basket">×</button></div>
+ <div class="basket-meta"><span>Preferred currency</span><div class="currency" role="group" aria-label="Basket currency"><button data-c="NGN">NGN</button><button data-c="USD">USD</button></div></div>
+ <p id="currencyNote" role="status"></p>
+ <div id="lines"></div>
+ <div id="totals"></div>
+ <form id="basketForm">
+  <label>Your name<input id="customer" autocomplete="name" maxlength="80" required></label>
+  <label>Notes (optional)<textarea id="requests" rows="2" maxlength="400" placeholder="Dates, time zone or delivery details"></textarea></label>
+  <button class="btn">Review basket ↗</button>
+  <p>We confirm dates and availability before requesting payment for services.</p>
+ </form>
+</dialog>
+<dialog id="review" aria-labelledby="reviewTitle">
+ <div class="dh"><h2 id="reviewTitle">Your enquiry</h2><button class="x" data-close aria-label="Close preview">×</button></div>
+ <p>Check your details before submitting. We use them to respond to your request.</p>
+ <pre id="summary"></pre>
+ <form id="localForm"><div id="localFields"></div><button class="btn" id="sendLocal">Submit request</button></form>
+ <div role="status" id="localResult"></div>
+ <button class="copy" type="button">Copy message</button>
+</dialog>
+<dialog id="lightbox" aria-label="Photo viewer">
+ <button class="x" data-close aria-label="Close photo">×</button>
+ <img alt="">
+ <div><button data-step="-1" aria-label="Previous photo">←</button><span aria-live="polite"></span><button data-step="1" aria-label="Next photo">→</button></div>
+</dialog>
+<div class="toast" role="status" hidden><span></span><button type="button">View basket</button></div>
+</body></html>

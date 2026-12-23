@@ -1,0 +1,13 @@
+data/
+*.sqlite*
+checks/
+server/
+.env*
+node_modules/
+*.cmd
+preview.mjs
+*.zip
+.git/
+.vercel/
+*.log
+

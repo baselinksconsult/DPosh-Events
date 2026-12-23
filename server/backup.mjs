@@ -1,0 +1,13 @@
+import { DatabaseSync,backup } from 'node:sqlite';
+import { mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const dir=fileURLToPath(new URL('../data/',import.meta.url));
+const db=new DatabaseSync(dir+'studio.sqlite',{readOnly:true});
+mkdirSync(dir+'backups',{recursive:true});
+const path=dir+'backups/studio-'+new Date().toISOString().replace(/[:.]/g,'-')+'.sqlite';
+await backup(db,path);
+db.close();
+const copy=new DatabaseSync(path,{readOnly:true});
+if(copy.prepare('PRAGMA integrity_check').get().integrity_check!=='ok') throw Error('Backup validation failed.');
+copy.close();
+console.log('Verified local backup',path);

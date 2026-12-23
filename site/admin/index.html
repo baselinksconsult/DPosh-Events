@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Studio admin · D’Posh Events</title>
+    <link rel="icon" href="/img/favicon.svg" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script defer src="/admin/admin.js"></script>
+  </head>
+  <body>
+    <section id="gate" hidden>
+      <div class="panel">
+        <a href="/"
+          ><img src="/img/logo-h.svg" class="identity" alt="D’Posh Events"
+        /></a>
+        <form id="login">
+          <div class="eyebrow"><i></i> Studio workspace</div>
+          <h1 id="welcome">Studio sign in</h1>
+          <p id="authHelp"></p>
+          <label
+            >Password<input
+              type="password"
+              id="password"
+              minlength="10"
+              maxlength="128"
+              required
+          /></label>
+          <label id="repeat"
+            >Confirm password<input
+              type="password"
+              id="confirm"
+              autocomplete="new-password"
+          /></label>
+          <div role="alert" class="error" id="authError"></div>
+          <button id="authButton" class="primary">Sign in</button>
+        </form>
+        <a class="back" href="/">← Return to website</a>
+      </div>
+      <div class="still">
+        <div>
+          <span>THE D’POSH STUDIO</span><strong>Posh, <em>refined.</em></strong>
+        </div>
+      </div>
+    </section>
+    <div id="workspace" hidden>
+      <aside>
+        <div class="brand">
+          <img
+            src="/img/logo-h-rev.svg"
+            class="identity"
+            alt="D’Posh Events"
+          /><button id="toggle" aria-expanded="false" aria-controls="nav">
+            Menu
+          </button>
+        </div>
+        <nav id="nav" aria-label="Admin sections"></nav>
+        <div class="bottom">
+          <a href="/" target="_blank" rel="noopener">View website ↗</a
+          ><button id="logout">Sign out</button>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <div class="eyebrow"><i></i> Studio admin</div>
+          <span id="today"></span><button id="reload">Refresh</button>
+        </header>
+        <div id="content"></div>
+      </main>
+    </div>
+    <dialog id="editor"><div id="sheet"></div></dialog>
+    <div role="status" id="notice" hidden></div>
+  </body>
+</html>
