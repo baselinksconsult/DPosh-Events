@@ -26,7 +26,7 @@ Visit http://127.0.0.1:4175/ and http://127.0.0.1:4175/admin/. Local storage use
 
 Extract the archive. Import the project root containing package.json, api and vercel.json into Vercel via a private Git repository or use the Vercel CLI from that directory. Keep the framework set to Other, Node.js 26.x, build command **npm run build**, output **site**. The [Node.js function](https://vercel.com/docs/functions/runtimes/node-js) in api/studio.mjs handles /api routes. The site directory alone would omit the backend.
 
-Use separate Preview and Production database credentials and passwords. Never commit secrets. Enter them in Vercel project environment settings. Redeploy after changes. Use the deployment-specific URL for a preview. On production use the exact SITE_URL for forms and admin sign-in. Connect dposhevents.com and redirect www to that address. Do not use the production database in previews.
+Use separate Preview and Production database credentials and passwords. Never commit secrets. Enter them in Vercel project environment settings. Redeploy after changes. Use the deployment-specific URL for a preview. Production supports the configured SITE_URL and Vercel’s assigned production domain. Use the same address throughout sign-in. Connect dposhevents.com and redirect www to that address. Do not use the production database in previews.
 
 | Variable | What to set |
 | --- | --- |

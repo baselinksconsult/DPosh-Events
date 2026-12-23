@@ -68,7 +68,7 @@ Open the resulting project domain. After changing any project variable, run the 
 SELECT kind, count(*) FROM dp_records GROUP BY kind ORDER BY kind;
 ~~~
 
-4. Submit an enquiry with a company-controlled address. Confirm it appears in Enquiries. With email off, the messages remain queued. A 503 usually means database or login configuration is incomplete. A 403 on sign-in or forms often means the current address differs from SITE_URL.
+4. Submit an enquiry with a company-controlled address. Confirm it appears in Enquiries. With email off, the messages remain queued. A 503 usually means database or login configuration is incomplete. A 403 on sign-in or forms can mean a domain mismatch. Production accepts the exact SITE_URL and Vercel’s VERCEL_PROJECT_PRODUCTION_URL. Preview accepts its generated deployment and branch addresses. Keep Vercel system environment variables enabled and redeploy after changes.
 
 ## 6. Set up transactional email
 

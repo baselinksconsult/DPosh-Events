@@ -1,6 +1,6 @@
 import pg from "pg";
 import { postgres } from "../lib/store.mjs";
-import { application } from "../lib/app.mjs";
+import { vercelApplication } from "../lib/vercel.mjs";
 let handler;
 export default {
   async fetch(req) {
@@ -19,10 +19,6 @@ export default {
           },
           { status: 503 },
         );
-      const host =
-        env.VERCEL_ENV === "preview"
-          ? "https://" + env.VERCEL_URL
-          : env.SITE_URL || "https://dposhevents.com";
       const pool = new pg.Pool({
         connectionString: env.DATABASE_URL,
         max: 3,
@@ -33,13 +29,7 @@ export default {
       pool.on("error", (err) =>
         console.error("Database connection closed", err.code),
       );
-      handler = application(postgres(pool), {
-        ...env,
-        SITE_URL: new URL(host).origin,
-        ...(env.VERCEL_ENV !== "production"
-          ? { ENABLE_PAYMENTS: "false", RESEND_API_KEY: "" }
-          : {}),
-      });
+      handler = vercelApplication(postgres(pool), env);
     }
     return handler(req);
   },

@@ -1,6 +1,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import { postgres } from "../lib/store.mjs";
 import { application } from "../lib/app.mjs";
+import { vercelApplication } from "../lib/vercel.mjs";
 import { randomUUID, createHmac } from "node:crypto";
 import assert from "node:assert/strict";
 import Stripe from "stripe";
@@ -82,6 +83,71 @@ try {
       });
     throw Error("No external calls permitted in this test");
   };
+  // The deployed API is rewritten to /api/studio. Test two origins on one warm instance.
+  const deployed = "https://dposh-events.vercel.app";
+  const venv = {
+    ...env,
+    VERCEL_ENV: "production",
+    VERCEL_PROJECT_PRODUCTION_URL: new URL(deployed).hostname,
+  };
+  const hosted = vercelApplication(store, venv);
+  const signIn = async (handler, url, origin = url) =>
+    handler(
+      new Request(url + "/api/studio?route=login", {
+        method: "POST",
+        headers: { origin, "Content-Type": "application/json" },
+        body: JSON.stringify({ password: env.ADMIN_PASSWORD }),
+      }),
+    );
+  for (const address of [base, deployed, base]) {
+    const login = await signIn(hosted, address);
+    assert.equal(login.status, 200);
+    const sessionCookie = login.headers.get("set-cookie");
+    assert.match(sessionCookie, /HttpOnly/);
+    assert.match(sessionCookie, /Secure/);
+    const adminReply = await hosted(
+      new Request(address + "/api/studio?route=admin", {
+        headers: { cookie: sessionCookie.split(";")[0] },
+      }),
+    );
+    assert.equal(adminReply.status, 200);
+  }
+  assert.equal((await signIn(hosted, deployed, base)).status, 403);
+  assert.equal(
+    (await signIn(hosted, deployed, "https://unrelated.vercel.app")).status,
+    403,
+  );
+  assert.equal(
+    (await signIn(hosted, "https://unrelated.vercel.app")).status,
+    403,
+  );
+  const preview = vercelApplication(store, {
+    ...venv,
+    VERCEL_ENV: "preview",
+    VERCEL_URL: "preview.example.org",
+    VERCEL_BRANCH_URL: "branch.example.org",
+  });
+  assert.equal(
+    (await signIn(preview, "https://preview.example.org")).status,
+    200,
+  );
+  assert.equal(
+    (await signIn(preview, "https://branch.example.org")).status,
+    200,
+  );
+  assert.equal((await signIn(preview, deployed)).status, 403);
+  assert.equal(
+    (
+      await signIn(
+        vercelApplication(store, { ...venv, SITE_URL: "" }),
+        deployed,
+      )
+    ).status,
+    200,
+  );
+  console.log(
+    "Vercel sign-in passed for project, custom and preview domains. Cross-origin writes rejected.",
+  );
   assert.equal((await admin()).http, 401);
   assert.equal(
     (await call("login", { password: env.ADMIN_PASSWORD })).http,
